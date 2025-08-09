@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cala's Choice Beauty - Transaksi</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 10px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Cala's Choice Beauty</h1>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="produk.html">Produk</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="invoice.html">Invoice</a>
+    <a href="tentangkami.html">tentangkami</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Form Transaksi</h2>
+  <form action="invoice.html" method="get">
+    <label>Nama Lengkap:</label>
+    <input type="text" name="nama" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <label>Pilih Produk:</label>
+    <select name="produk">
+      <option value="Beauty Blender">Beauty Blender</option>
+      <option value="Makeup Brush & Kit">Makeup Brush & Kit</option>
+      <option value="Lip & Cheek Tint">Lip & Cheek Tint</option>
+      <option value="Foundation e.l.f">Foundation e.l.f</option>
+      <option value="Luxury Makeup Set">Luxury Makeup Set</option>
+    </select>
+
+    <label>Jumlah:</label>
+    <input type="number" name="jumlah" min="1" value="1">
+
+    <button type="submit" class="btn" style="margin-top:15px;">Buat Invoice</button>
+  </form>
+</div>
+
+<footer>
+  <p>&copy; 2025 Cala's Choice Beauty</p>
+</footer>
+</body>
+</html>

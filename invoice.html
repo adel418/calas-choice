@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cala's Choice Beauty - Invoice</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .invoice-box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .invoice-box h3 {
+      margin-bottom: 15px;
+      color: var(--warna-pink);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    table th, table td {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Cala's Choice Beauty</h1>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="produk.html">Produk</a>
+    <a href="transaksi.html">Transaksi</a>
+    <a href="tentang.html">Tentang</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="invoice.html">Invoice</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="invoice-box">
+    <h3>Invoice Pembelian</h3>
+    <p>Terima kasih telah berbelanja di Cala's Choice Beauty!</p>
+    <table>
+      <tr>
+        <th>Produk</th>
+        <th>Jumlah</th>
+        <th>Harga</th>
+        <th>Total</th>
+      </tr>
+      <tr>
+        <td id="produk"></td>
+        <td id="jumlah"></td>
+        <td id="harga"></td>
+        <td id="total"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Cala's Choice Beauty</p>
+</footer>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const produk = params.get('produk');
+  const jumlah = parseInt(params.get('jumlah')) || 1;
+  let harga = 0;
+
+  switch(produk) {
+    case 'Beauty Blender': harga = 45000; break;
+    case 'Makeup Brush & Kit': harga = 250000; break;
+    case 'Lip & Cheek Tint': harga = 120000; break;
+    case 'Foundation e.l.f': harga = 180000; break;
+    case 'Luxury Makeup Set': harga = 350000; break;
+  }
+
+  document.getElementById('produk').textContent = produk;
+  document.getElementById('jumlah').textContent = jumlah;
+  document.getElementById('harga').textContent = 'Rp ' + harga.toLocaleString();
+  document.getElementById('total').textContent = 'Rp ' + (harga * jumlah).toLocaleString();
+</script>
+</body>
+</html>
